@@ -6,74 +6,211 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f6fb">
 <title>共通テスト 学習プランナー</title>
+
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:#26334b;background:#f4f6fb}
-*{box-sizing:border-box}
-body{margin:0;padding:20px 14px 42px;max-width:800px;margin-inline:auto}
-h1{font-size:25px;margin:10px 0 5px}
-h2{font-size:19px;margin:0 0 14px}
-h3{font-size:15px;margin:0 0 10px}
-p{line-height:1.6}
-button,input,select{font:inherit}
-button{border:0;border-radius:12px;background:#4169e1;color:white;padding:11px 14px;font-weight:650;cursor:pointer}
-button:active{opacity:.8}
-button.secondary{background:#e8edf9;color:#304a83}
-button.danger{background:#fff0f0;color:#a52d3a;padding:8px 10px}
-button:disabled{opacity:.45}
-nav{display:flex;gap:7px;overflow-x:auto;margin:20px 0 16px;padding-bottom:3px}
-nav button{flex:0 0 auto;white-space:nowrap}
-.card{background:white;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 3px 16px #2430470a}
-.muted{color:#78849a;font-size:13px}
-.pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#e9efff;color:#3157b7;font-size:12px}
-.row{display:flex;gap:10px;align-items:center}
-.row>*{min-width:0;flex:1}
-label{display:block;color:#69758b;font-size:13px;margin:10px 0 5px}
-input:not([type=checkbox]):not([type=color]):not([type=file]),select{width:100%;border:1px solid #d8dfeb;border-radius:10px;padding:11px;background:white;color:#26334b}
-input[type=color]{width:48px;height:42px;border:0;background:none;padding:0;cursor:pointer}
-input[type=checkbox]{width:21px;height:21px;accent-color:#4169e1}
-.stat{font-size:27px;font-weight:750;margin:5px 0}
-.track{height:8px;background:#e9edf4;border-radius:20px;overflow:hidden}
-.track>div{height:100%;border-radius:20px;transition:width .25s}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.subject-card{background:#f8f9fc;border:1px solid #edf0f6;border-radius:15px;padding:12px 8px;text-align:center;min-width:0}
-.subject-card svg{width:min(100%,120px);height:auto;display:block;margin:0 auto 4px}
-.subject-card .name{font-weight:700;font-size:15px}
-.subject-card .detail{font-size:12px;color:#78849a;margin-top:5px}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-.legend-item{display:flex;align-items:center;gap:7px;font-size:13px;min-width:0}
-.dot{width:11px;height:11px;border-radius:4px;flex:0 0 auto}
-.legend-item span:last-child{overflow-wrap:anywhere}
-.task{display:flex;gap:9px;align-items:center;border-bottom:1px solid #edf0f5;padding:12px 0}
-.task:last-child{border-bottom:0}
-.task .task-title{flex:1;overflow-wrap:anywhere}
-.task.done .task-title{text-decoration:line-through;color:#9aa3b4}
-.timer{font-size:43px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums;padding:20px 0}
-.hidden{display:none!important}
-.color-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #edf0f5}
-.color-row:last-child{border-bottom:0}
-.color-row .subject-name{flex:1}
-.color-row .hex{width:104px!important;padding:9px!important;font-size:13px}
-.full{width:100%}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
-@media(min-width:580px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.subject-card {
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  color: #26334b;
+  background: #f4f6fb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 14px 42px;
+  max-width: 800px;
+  margin-inline: auto;
+}
+h1 { font-size: 25px; margin: 10px 0 5px; }
+h2 { font-size: 19px; margin: 0 0 14px; }
+h3 { font-size: 15px; margin: 0 0 10px; }
+p { line-height: 1.6; }
+button, input, select { font: inherit; }
+button {
+  border: 0;
+  border-radius: 12px;
+  background: #4169e1;
+  color: white;
+  padding: 11px 14px;
+  font-weight: 650;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
 }
-
-.subject-card:active {
-  transform: scale(0.98);
+button:active { opacity: .8; }
+button.secondary { background: #e8edf9; color: #304a83; }
+button.danger { background: #fff0f0; color: #a52d3a; padding: 8px 10px; }
+button:disabled { opacity: .45; }
+nav {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin: 20px 0 16px;
+  padding-bottom: 3px;
 }
-
+nav button { flex: 0 0 auto; white-space: nowrap; }
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 17px;
+  margin: 13px 0;
+  box-shadow: 0 3px 16px #2430470a;
+}
+.muted { color: #78849a; font-size: 13px; }
+.pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: #e9efff;
+  color: #3157b7;
+  font-size: 12px;
+}
+.row { display: flex; gap: 10px; align-items: center; }
+.row > * { min-width: 0; flex: 1; }
+label {
+  display: block;
+  color: #69758b;
+  font-size: 13px;
+  margin: 10px 0 5px;
+}
+input:not([type=checkbox]):not([type=color]):not([type=file]),
+select {
+  width: 100%;
+  border: 1px solid #d8dfeb;
+  border-radius: 10px;
+  padding: 11px;
+  background: white;
+  color: #26334b;
+}
+input[type=color] {
+  width: 48px;
+  height: 42px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+input[type=checkbox] {
+  width: 21px;
+  height: 21px;
+  accent-color: #4169e1;
+  flex: 0 0 auto;
+}
+.stat { font-size: 27px; font-weight: 750; margin: 5px 0; }
+.track {
+  height: 8px;
+  background: #e9edf4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.track > div {
+  height: 100%;
+  border-radius: 20px;
+  transition: width .25s;
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.subject-card {
+  background: #f8f9fc;
+  border: 1px solid #edf0f6;
+  border-radius: 15px;
+  padding: 12px 8px;
+  text-align: center;
+  min-width: 0;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.subject-card:active { transform: scale(.98); }
 .subject-card:focus-visible {
   outline: 3px solid #4169e1;
   outline-offset: 3px;
 }
+.subject-card svg {
+  width: min(100%, 120px);
+  height: auto;
+  display: block;
+  margin: 0 auto 4px;
+}
+.subject-card .name { font-weight: 700; font-size: 15px; }
+.subject-card .detail { font-size: 12px; color: #78849a; margin-top: 5px; }
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  min-width: 0;
+}
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+.legend-item span:last-child { overflow-wrap: anywhere; }
+.task {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border-bottom: 1px solid #edf0f5;
+  padding: 12px 0;
+}
+.task:last-child { border-bottom: 0; }
+.task .task-title { flex: 1; overflow-wrap: anywhere; }
+.task.done .task-title {
+  text-decoration: line-through;
+  color: #9aa3b4;
+}
+.timer {
+  font-size: 43px;
+  text-align: center;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  padding: 20px 0;
+}
+.hidden { display: none !important; }
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+.color-row:last-child { border-bottom: 0; }
+.color-row .subject-name { flex: 1; }
+.color-row .hex {
+  width: 104px !important;
+  padding: 9px !important;
+  font-size: 13px;
+}
+.full { width: 100%; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions button { flex: 1; }
+hr { border: 0; border-top: 1px solid #edf0f5; margin: 16px 0; }
+
+#mainTimerDonut svg {
+  overflow: visible;
+}
+#mainTimerDonut .progress-ring {
+  transition: stroke-dashoffset .65s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainTimerDonut .progress-ring { transition: none; }
+}
+@media (min-width: 580px) {
+  .subject-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <span class="pill">MY STUDY PLAN</span>
   <h1>共通テスト 学習プランナー 📚</h1>
@@ -90,39 +227,49 @@ hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
   <button class="secondary" data-tab="settings" onclick="showTab('settings')">🎨 デザイン</button>
 </nav>
 
+<!-- ホーム -->
 <section id="home">
   <div class="card">
     <h2>今週の学習</h2>
-  
-  <div class="card">
-  <h2>⏱️ 学習タイマー</h2>
-  <p class="muted">左右にスワイプして科目を切り替えよう。</p>
 
-  <div id="mainTimerCarousel"
-       style="text-align:center;touch-action:pan-y;user-select:none;">
-    <button class="secondary"
-            onclick="changeMainSubject(-1)"
-            aria-label="前の科目">❮</button>
+    <div class="card">
+      <h2>⏱️ 学習タイマー</h2>
+      <p class="muted">左右にスワイプして科目を切り替えよう。</p>
 
-    <div id="mainTimerDonut"
-         style="display:inline-block;vertical-align:middle;margin:0 8px;">
+      <div id="mainTimerCarousel"
+           style="text-align:center;touch-action:pan-y;user-select:none;">
+        <button class="secondary"
+                onclick="changeMainSubject(-1)"
+                aria-label="前の科目">❮</button>
+
+        <div id="mainTimerDonut"
+             style="display:inline-block;vertical-align:middle;margin:0 8px;">
+        </div>
+
+        <button class="secondary"
+                onclick="changeMainSubject(1)"
+                aria-label="次の科目">❯</button>
+      </div>
+
+      <p id="mainTimerStatus" class="muted" style="text-align:center;">
+        円グラフをタップすると計測開始・停止
+      </p>
     </div>
-
-    <button class="secondary"
-            onclick="changeMainSubject(1)"
-            aria-label="次の科目">❯</button>
-  </div>
-
-  <p id="mainTimerStatus" class="muted" style="text-align:center;">
-    円グラフをタップすると計測開始・停止
-  </p>
-</div>
 
     <div class="row">
-      <div><div class="muted">学習時間</div><div class="stat" id="totalTime">0分</div></div>
-      <div><div class="muted">タスク達成</div><div class="stat" id="taskProgress">0/0</div></div>
+      <div>
+        <div class="muted">学習時間</div>
+        <div class="stat" id="totalTime">0分</div>
+      </div>
+      <div>
+        <div class="muted">タスク達成</div>
+        <div class="stat" id="taskProgress">0/0</div>
+      </div>
     </div>
-    <div class="track"><div id="overallBar" style="width:0%;background:#4169e1"></div></div>
+
+    <div class="track">
+      <div id="overallBar" style="width:0%;background:#4169e1"></div>
+    </div>
     <p class="muted" id="goalSummary">週間目標に向かって進もう！</p>
   </div>
 
@@ -136,15 +283,18 @@ hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
   <div class="card">
     <h2>科目ごとの週間目標達成率</h2>
     <p class="muted">円グラフの色が進捗を表すよ。目標を達成すると100%になるよ。</p>
+    <div id="homeGoalGrid" class="subject-grid"></div>
   </div>
 
   <div class="card">
-    <h2>未完了のタスク</h2>
+    <h2>タスク</h2>
+    <p class="muted">チェックを入れると完了。完了したタスクは24時間後に自動で消えるよ。</p>
     <div id="homeTasks"></div>
     <button class="secondary full" onclick="showTab('tasks')">タスクを管理する</button>
   </div>
 </section>
 
+<!-- タイマー -->
 <section id="timer" class="hidden">
   <div class="card">
     <h2>学習タイマー</h2>
@@ -160,6 +310,7 @@ hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
   </div>
 </section>
 
+<!-- 全科目 -->
 <section id="subjects" class="hidden">
   <div class="card">
     <h2>📚 全科目の進捗</h2>
@@ -168,23 +319,34 @@ hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
   </div>
 </section>
 
+<!-- タスク -->
 <section id="tasks" class="hidden">
   <div class="card">
     <h2>タスクを追加</h2>
     <label for="taskName">やること</label>
     <input id="taskName" placeholder="例：英単語を50個覚える">
+
     <div class="row">
-      <div><label for="taskSubject">科目</label><select id="taskSubject"></select></div>
-      <div><label for="taskDate">期限（任意）</label><input type="date" id="taskDate"></div>
+      <div>
+        <label for="taskSubject">科目</label>
+        <select id="taskSubject"></select>
+      </div>
+      <div>
+        <label for="taskDate">期限（任意）</label>
+        <input type="date" id="taskDate">
+      </div>
     </div>
     <p><button onclick="addTask()">＋ タスクを追加</button></p>
   </div>
+
   <div class="card">
     <h2>タスク一覧</h2>
+    <p class="muted">完了済みのタスクは24時間後に自動で非表示になるよ。</p>
     <div id="taskList"></div>
   </div>
 </section>
 
+<!-- 週間目標 -->
 <section id="goals" class="hidden">
   <div class="card">
     <h2>週間目標を設定</h2>
@@ -194,37 +356,33 @@ hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
   </div>
 </section>
 
+<!-- 学習履歴 -->
 <section id="history" class="hidden">
   <div class="card">
     <h2>過去の学習記録</h2>
     <p class="muted">週が切り替わると、その時点までの学習時間を履歴に保存するよ。</p>
     <div id="historyList"></div>
   </div>
+
   <div class="card">
     <h2>データのバックアップ</h2>
-    <p class="muted">大切な学習記録をファイルに保存できるよ。機種変更やブラウザのデータ消去に備えて、ときどきバックアップしてね。</p>
+    <p class="muted">大切な学習記録をファイルに保存できるよ。ときどきバックアップしてね。</p>
     <button onclick="exportData()">バックアップを書き出す</button>
     <label for="importFile">バックアップから復元</label>
     <input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
   </div>
 </section>
 
+<!-- デザイン・設定 -->
 <section id="settings" class="hidden">
-    <div class="card">
+  <div class="card">
     <h2>📚 教科の追加・削除</h2>
-    <p class="muted">
-      教科を追加できます。削除しても過去の学習記録は消えません。
-    </p>
+    <p class="muted">教科を追加できます。削除しても過去の学習記録は消えません。</p>
 
     <div class="row">
       <div>
         <label for="newSubject">新しい教科名</label>
-        <input
-          id="newSubject"
-          type="text"
-          maxlength="30"
-          placeholder="例：政治・経済"
-        >
+        <input id="newSubject" type="text" maxlength="30" placeholder="例：政治・経済">
       </div>
       <div style="flex:0 0 auto;padding-top:24px">
         <button onclick="addSubject()">＋追加</button>
@@ -233,13 +391,13 @@ hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
 
     <div id="subjectManager"></div>
   </div>
+
   <div class="card">
     <h2>🎨 科目ごとのカラー設定</h2>
-    <p class="muted">好きな色を選んでね。色は自動で保存され、学習時間の円グラフと科目別進捗の両方に反映されるよ。</p>
+    <p class="muted">好きな色を選んでね。色は自動で保存されるよ。</p>
     <div id="colorInputs"></div>
     <hr>
     <h3>全体の円グラフ</h3>
-    <p class="muted">各科目の色が、学習時間の割合を表すよ。</p>
     <div id="settingsPreview"></div>
     <p><button class="secondary" onclick="resetColors()">初期カラーに戻す</button></p>
   </div>
@@ -254,82 +412,100 @@ const DEFAULT_SUBJECTS = [
 
 let SUBJECTS = (() => {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("studyPlannerSubjects")
-    );
-
+    const saved = JSON.parse(localStorage.getItem("studyPlannerSubjects"));
     if (
       Array.isArray(saved) &&
       saved.length > 0 &&
       saved.every(s => typeof s === "string" && s.trim() !== "") &&
       new Set(saved).size === saved.length
-    ) {
-      return saved;
-    }
+    ) return saved;
   } catch (e) {}
-
   return [...DEFAULT_SUBJECTS];
 })();
+
 const DEFAULT_COLORS = {
-  "英語":"#5275EF",
-  "国語":"#35B7A1",
-  "数学":"#F5B544",
-  "世界史":"#E681A8",
-  "地理":"#9B83E6",
-  "理科":"#E58A48",
-  "情報Ⅰ":"#4A9CC7"
+  "英語": "#5275EF",
+  "国語": "#35B7A1",
+  "数学": "#F5B544",
+  "世界史": "#E681A8",
+  "地理": "#9B83E6",
+  "理科": "#E58A48",
+  "情報Ⅰ": "#4A9CC7"
 };
+
 const STORAGE_KEY = "studyPlannerData";
 const COLORS_KEY = "studyPlannerColors";
+const TASK_AUTO_HIDE_MS = 24 * 60 * 60 * 1000;
 
-function freshData(){
+function jstDateParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(date);
+
+  const out = {};
+  parts.forEach(p => {
+    if (p.type !== "literal") out[p.type] = p.value;
+  });
+
   return {
-    week: jstWeekKey(),
-    goals: Object.fromEntries(SUBJECTS.map(s=>[s,5])),
-    logs: {},
-    tasks: [],
-    history: {},
-    colors: {...DEFAULT_COLORS}
+    year: Number(out.year),
+    month: Number(out.month),
+    day: Number(out.day)
   };
 }
 
-function jstDateParts(date = new Date()){
-  const parts = new Intl.DateTimeFormat("en-CA",{
-    timeZone:"Asia/Tokyo",
-    year:"numeric",month:"2-digit",day:"2-digit"
-  }).formatToParts(date);
-  const out = {};
-  parts.forEach(p=>{if(p.type!=="literal")out[p.type]=p.value;});
-  return {year:Number(out.year),month:Number(out.month),day:Number(out.day)};
-}
-
-function jstWeekKey(date = new Date()){
+function jstWeekKey(date = new Date()) {
   const p = jstDateParts(date);
-  const utc = new Date(Date.UTC(p.year,p.month-1,p.day));
-  const day = (utc.getUTCDay()+6)%7;
-  utc.setUTCDate(utc.getUTCDate()-day);
-  return `${utc.getUTCFullYear()}-${String(utc.getUTCMonth()+1).padStart(2,"0")}-${String(utc.getUTCDate()).padStart(2,"0")}`;
+  const utc = new Date(Date.UTC(p.year, p.month - 1, p.day));
+  const day = (utc.getUTCDay() + 6) % 7;
+  utc.setUTCDate(utc.getUTCDate() - day);
+
+  return `${utc.getUTCFullYear()}-${String(utc.getUTCMonth() + 1).padStart(2, "0")}-${String(utc.getUTCDate()).padStart(2, "0")}`;
 }
 
-function readData(){
-  try{
+function freshData() {
+  return {
+    week: jstWeekKey(),
+    goals: Object.fromEntries(SUBJECTS.map(s => [s, 5])),
+    logs: {},
+    tasks: [],
+    history: {},
+    colors: { ...DEFAULT_COLORS }
+  };
+}
+
+function readData() {
+  try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return freshData();
+    if (!raw) return freshData();
+
     const old = JSON.parse(raw);
     const base = freshData();
-    const d = {...base,...old};
-    d.goals = {...base.goals,...(old.goals||{})};
+    const d = { ...base, ...old };
+
+    d.goals = { ...base.goals, ...(old.goals || {}) };
     d.logs = old.logs || {};
     d.history = old.history || {};
     d.tasks = Array.isArray(old.tasks) ? old.tasks : [];
-    d.colors = {...base.colors,...(old.colors||{})};
-    // 旧バージョンで別キーに保存した色があれば取り込む
-    try{
-      const extra = JSON.parse(localStorage.getItem(COLORS_KEY)||"null");
-      if(extra) d.colors = {...d.colors,...extra};
-    }catch(e){}
+    d.colors = { ...base.colors, ...(old.colors || {}) };
+
+    try {
+      const extra = JSON.parse(localStorage.getItem(COLORS_KEY) || "null");
+      if (extra) d.colors = { ...d.colors, ...extra };
+    } catch (e) {}
+
+    // 旧バージョンの完了済みタスクにも日時を付ける
+    d.tasks.forEach(task => {
+      if (task.done && !task.completedAt) {
+        task.completedAt = Date.now();
+      }
+    });
+
     return d;
-  }catch(e){
+  } catch (e) {
     return freshData();
   }
 }
@@ -340,99 +516,88 @@ let startedAt = 0;
 let elapsedBefore = 0;
 let timerInterval = null;
 
-function saveData(){
-  
-  try{
-    data.lastTimerSubject = document.getElementById("timerSubject").value;
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-    localStorage.setItem(COLORS_KEY,JSON.stringify(data.colors));
-  }catch(e){
+function saveData() {
+  try {
+    const timerSelect = document.getElementById("timerSubject");
+    if (timerSelect) data.lastTimerSubject = timerSelect.value;
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(COLORS_KEY, JSON.stringify(data.colors));
+  } catch (e) {
     alert("データを保存できなかったよ。端末の空き容量を確認してね。");
   }
 }
 
-function normalizeLog(log){
+function normalizeLog(log) {
   const out = {};
-  SUBJECTS.forEach(s=>{out[s]=Math.max(0,Number(log?.[s])||0);});
+  SUBJECTS.forEach(s => {
+    out[s] = Math.max(0, Number(log?.[s]) || 0);
+  });
   return out;
 }
 
-function currentLog(){
-  if(!data.logs[data.week]) data.logs[data.week] = {};
+function currentLog() {
+  if (!data.logs[data.week]) data.logs[data.week] = {};
   return data.logs[data.week];
 }
 
-function rolloverWeek(){
+function rolloverWeek() {
   const current = jstWeekKey();
-  if(!data.week) data.week = current;
+  if (!data.week) data.week = current;
 
-  if(data.week !== current){
-    // 前の週の学習記録を履歴へ退避
-    data.history[data.week] = normalizeLog(data.logs[data.week]||{});
+  if (data.week !== current) {
+    data.history[data.week] = normalizeLog(data.logs[data.week] || {});
     data.week = current;
-    if(!data.logs[current]) data.logs[current] = {};
-    // 古い未完了タスクはそのまま維持
-    // 目標・カラー設定もそのまま維持
+    if (!data.logs[current]) data.logs[current] = {};
     saveData();
   }
-  if(!data.logs[data.week]) data.logs[data.week] = {};
+
+  if (!data.logs[data.week]) data.logs[data.week] = {};
 }
 
-function totalSeconds(log){
-  return SUBJECTS.reduce((sum,s)=>sum+(Number(log?.[s])||0),0);
+function totalSeconds(log) {
+  return SUBJECTS.reduce((sum, s) => sum + (Number(log?.[s]) || 0), 0);
 }
-function minutesText(seconds){
-  const m = Math.floor((Number(seconds)||0)/60);
-  const h = Math.floor(m/60);
-  const rest = m%60;
-  return h>0 ? `${h}時間${rest}分` : `${m}分`;
+
+function minutesText(seconds) {
+  const m = Math.floor((Number(seconds) || 0) / 60);
+  const h = Math.floor(m / 60);
+  const rest = m % 60;
+  return h > 0 ? `${h}時間${rest}分` : `${m}分`;
 }
-function esc(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   }[c]));
 }
-function validColor(value){
-  return /^#[0-9a-fA-F]{6}$/.test(value||"");
+
+function validColor(value) {
+  return /^#[0-9a-fA-F]{6}$/.test(value || "");
 }
-function getColor(subject){
+
+function getColor(subject) {
   return validColor(data.colors[subject])
     ? data.colors[subject]
     : (DEFAULT_COLORS[subject] || "#7C8DA6");
 }
-function showTab(id){
-  
 
+function showTab(id) {
+  document.querySelectorAll("body>section").forEach(el => {
+    el.classList.toggle("hidden", el.id !== id);
+  });
 
-  document.querySelectorAll("body>section").forEach(el=>{
-    el.classList.toggle("hidden",el.id!==id);
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.toggle("secondary", btn.dataset.tab !== id);
   });
-  document.querySelectorAll("nav button").forEach(btn=>{
-    btn.classList.toggle("secondary",btn.dataset.tab!==id);
-  });
+
   render();
 }
 
-function selectSubjectForTimer(subject) {
-  if (!SUBJECTS.includes(subject)) return;
-
-  const timerSelect = document.getElementById("timerSubject");
-  if (timerSelect) {
-    timerSelect.value = subject;
-  }
-
-  const homeSelect = document.getElementById("homeTimerSubject");
-  if (homeSelect) {
-    homeSelect.value = subject;
-  }
-
-  elapsedBefore = 0;
-  updateClock();
-  render();
-  showTab("home");
-}
-
-  
 function populateSelect(id) {
   const select = document.getElementById(id);
   if (!select) return;
@@ -443,11 +608,7 @@ function populateSelect(id) {
     `<option value="${esc(s)}">${esc(s)}</option>`
   ).join("");
 
-  if (SUBJECTS.includes(previousValue)) {
-    select.value = previousValue;
-  } else {
-    select.value = SUBJECTS[0];
-  }
+  select.value = SUBJECTS.includes(previousValue) ? previousValue : SUBJECTS[0];
 }
 
 function renderSubjectManager() {
@@ -468,6 +629,7 @@ function renderSubjectManager() {
     const button = document.createElement("button");
     button.textContent = "削除";
     button.type = "button";
+    button.className = "danger";
     button.onclick = () => deleteSubject(subject);
 
     row.append(name, button);
@@ -522,61 +684,185 @@ function deleteSubject(name) {
   render();
 }
 
-function donutSvg(percent, color, label, size = 116, timerText = null) {
+function donutSvg(percent, color, label, size = 116) {
   const p = Math.max(0, Math.min(100, Number(percent) || 0));
   const r = 39;
   const circumference = 2 * Math.PI * r;
   const offset = circumference * (1 - p / 100);
 
-  const centerText = timerText
-    ? `<text x="50" y="46" text-anchor="middle" font-size="10" fill="currentColor">${esc(label)}</text>
-       <text x="50" y="62" text-anchor="middle" font-size="11" font-weight="750" fill="currentColor">${esc(timerText)}</text>
-       <text x="50" y="76" text-anchor="middle" font-size="10" font-weight="750" fill="${color}">${Math.round(p)}%</text>`
-    : `<text x="50" y="46" text-anchor="middle" font-size="11" fill="currentColor">${esc(label)}</text>
-       <text x="50" y="64" text-anchor="middle" font-size="17" font-weight="750" fill="currentColor">${Math.round(p)}%</text>`;
-
-  return `<svg viewBox="0 0 100 100" role="img"
-    aria-label="${esc(label)} ${Math.round(p)}%"
-    style="width:${size}px;max-width:100%;height:auto">
-    <circle cx="50" cy="50" r="${r}" fill="none"
-      stroke="#e8edf5" stroke-width="10"/>
-    <circle cx="50" cy="50" r="${r}" fill="none"
-      stroke="${color}" stroke-width="10" stroke-linecap="round"
-      stroke-dasharray="${circumference}"
-      stroke-dashoffset="${offset}"
-      transform="rotate(-90 50 50)"/>
-    ${centerText}
-  </svg>`;
+  return `
+    <svg viewBox="0 0 100 100" role="img"
+         aria-label="${esc(label)} ${Math.round(p)}%"
+         style="width:${size}px;max-width:100%;height:auto">
+      <circle cx="50" cy="50" r="${r}" fill="none"
+              stroke="#e8edf5" stroke-width="10"/>
+      <circle cx="50" cy="50" r="${r}" fill="none"
+              stroke="${color}" stroke-width="10"
+              stroke-linecap="round"
+              stroke-dasharray="${circumference}"
+              stroke-dashoffset="${offset}"
+              transform="rotate(-90 50 50)"/>
+      <text x="50" y="46" text-anchor="middle"
+            font-size="11" fill="currentColor">${esc(label)}</text>
+      <text x="50" y="65" text-anchor="middle"
+            font-size="17" font-weight="750"
+            fill="currentColor">${Math.round(p)}%</text>
+    </svg>`;
 }
 
+function totalDonutSvg(log) {
+  const values = SUBJECTS.map(s => Math.max(0, Number(log[s]) || 0));
+  const total = values.reduce((a, b) => a + b, 0);
+  const r = 39;
+  const circ = 2 * Math.PI * r;
 
-function totalDonutSvg(log){
-  const values = SUBJECTS.map(s=>Math.max(0,Number(log[s])||0));
-  const total = values.reduce((a,b)=>a+b,0);
-  const r=39,circ=2*Math.PI*r;
-  if(total<=0){
-    return `<div style="display:flex;justify-content:center"><svg viewBox="0 0 100 100" width="150" role="img" aria-label="学習記録はまだありません">
-      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#e8edf5" stroke-width="13"/>
-      <text x="50" y="48" text-anchor="middle" font-size="10" fill="currentColor">学習時間</text>
-      <text x="50" y="62" text-anchor="middle" font-size="11" fill="currentColor">0分</text>
-    </svg></div>`;
+  if (total <= 0) {
+    return `
+      <div style="display:flex;justify-content:center">
+        <svg viewBox="0 0 100 100" width="150" role="img">
+          <circle cx="50" cy="50" r="${r}" fill="none"
+                  stroke="#e8edf5" stroke-width="13"/>
+          <text x="50" y="48" text-anchor="middle"
+                font-size="10" fill="currentColor">学習時間</text>
+          <text x="50" y="62" text-anchor="middle"
+                font-size="11" fill="currentColor">0分</text>
+        </svg>
+      </div>`;
   }
-  let offset=0;
-  const segments=values.map((v,i)=>{
-    if(v<=0)return "";
-    const len=circ*v/total;
-    const segment=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${getColor(SUBJECTS[i])}" stroke-width="13"
-      stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 50 50)"/>`;
-    offset+=len;
+
+  let offset = 0;
+
+  const segments = values.map((v, i) => {
+    if (v <= 0) return "";
+
+    const len = circ * v / total;
+    const segment = `
+      <circle cx="50" cy="50" r="${r}" fill="none"
+              stroke="${getColor(SUBJECTS[i])}"
+              stroke-width="13"
+              stroke-dasharray="${len} ${circ - len}"
+              stroke-dashoffset="${-offset}"
+              transform="rotate(-90 50 50)"/>`;
+
+    offset += len;
     return segment;
   }).join("");
-  return `<div style="display:flex;justify-content:center"><svg viewBox="0 0 100 100" width="150" role="img" aria-label="科目別学習時間の割合">
-    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#e8edf5" stroke-width="13"/>
-    ${segments}
-    <text x="50" y="46" text-anchor="middle" font-size="10" fill="currentColor">今週合計</text>
-    <text x="50" y="61" text-anchor="middle" font-size="12" font-weight="750" fill="currentColor">${minutesText(total)}</text>
-  </svg></div>`;
+
+  return `
+    <div style="display:flex;justify-content:center">
+      <svg viewBox="0 0 100 100" width="150" role="img">
+        <circle cx="50" cy="50" r="${r}" fill="none"
+                stroke="#e8edf5" stroke-width="13"/>
+        ${segments}
+        <text x="50" y="46" text-anchor="middle"
+              font-size="10" fill="currentColor">今週合計</text>
+        <text x="50" y="61" text-anchor="middle"
+              font-size="12" font-weight="750"
+              fill="currentColor">${minutesText(total)}</text>
+      </svg>
+    </div>`;
 }
+
+/* タスクの自動非表示 */
+
+function getVisibleTasks() {
+  const now = Date.now();
+
+  return data.tasks.filter(task => {
+    if (!task.done) return true;
+
+    if (!task.completedAt) {
+      task.completedAt = now;
+      return true;
+    }
+
+    return now - Number(task.completedAt) < TASK_AUTO_HIDE_MS;
+  });
+}
+
+function removeExpiredTasks() {
+  const before = data.tasks.length;
+  const visible = getVisibleTasks();
+
+  if (visible.length !== before) {
+    data.tasks = visible;
+    saveData();
+    render();
+  }
+}
+
+function toggleTask(id) {
+  const task = data.tasks.find(t => Number(t.id) === Number(id));
+  if (!task) return;
+
+  task.done = !task.done;
+
+  if (task.done) {
+    task.completedAt = Date.now();
+  } else {
+    delete task.completedAt;
+  }
+
+  saveData();
+  render();
+}
+
+function taskHtml(task, showDelete = false) {
+  const doneClass = task.done ? "done" : "";
+  const dateText = task.date ? `・期限 ${esc(task.date)}` : "";
+
+  return `
+    <div class="task ${doneClass}">
+      <input type="checkbox"
+             aria-label="完了"
+             ${task.done ? "checked" : ""}
+             onchange="toggleTask(${Number(task.id)})">
+      <span class="dot" style="background:${getColor(task.subject)}"></span>
+      <span class="task-title">
+        ${esc(task.name)}
+        <br>
+        <span class="muted">${esc(task.subject)}${dateText}</span>
+        ${task.done ? '<br><span class="muted">完了済み</span>' : ""}
+      </span>
+      ${showDelete
+        ? `<button class="danger" onclick="deleteTask(${Number(task.id)})">削除</button>`
+        : ""}
+    </div>`;
+}
+
+function addTask() {
+  const input = document.getElementById("taskName");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("タスク名を入力してね。");
+    return;
+  }
+
+  data.tasks.push({
+    id: Date.now(),
+    name,
+    subject: document.getElementById("taskSubject").value,
+    date: document.getElementById("taskDate").value,
+    done: false
+  });
+
+  input.value = "";
+  document.getElementById("taskDate").value = "";
+
+  saveData();
+  render();
+}
+
+function deleteTask(id) {
+  if (!confirm("このタスクを削除する？")) return;
+
+  data.tasks = data.tasks.filter(t => Number(t.id) !== Number(id));
+  saveData();
+  render();
+}
+
+/* 円グラフ */
 
 function renderMainTimerDonut() {
   const container = document.getElementById("mainTimerDonut");
@@ -586,23 +872,81 @@ function renderMainTimerDonut() {
 
   const subject = select.value;
   const log = currentLog();
-  const sec = Number(log[subject]) || 0;
+  const savedSeconds = Number(log[subject]) || 0;
+
+  const liveSeconds = running && subject === select.value
+    ? elapsedSeconds()
+    : 0;
+
+  const total = savedSeconds + liveSeconds;
   const goal = Math.max(0, Number(data.goals[subject]) || 0) * 3600;
   const pct = goal > 0
-    ? Math.min(100, sec / goal * 100)
-    : (sec > 0 ? 100 : 0);
+    ? Math.min(100, total / goal * 100)
+    : (total > 0 ? 100 : 0);
 
-  container.innerHTML = `
-    <div
-      role="button"
-      tabindex="0"
-      aria-label="${esc(subject)}のタイマー"
-      style="cursor:pointer;display:inline-block;"
-      onclick="toggleStudyTimer()"
-      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStudyTimer();}">
-      ${donutSvg(pct, getColor(subject), subject, 220, clockText(elapsedSeconds()))}
-    </div>
-  `;
+  const r = 39;
+  const circumference = 2 * Math.PI * r;
+  const offset = circumference * (1 - pct / 100);
+
+  const timerText = clockText(elapsedSeconds());
+
+  // SVGを毎回作り直さず、既存の円グラフを更新する
+  // これによりホーム画面の円だけ滑らかに動く
+  let svg = container.querySelector("svg");
+
+  if (!svg || container.dataset.subject !== subject) {
+    container.dataset.subject = subject;
+
+    container.innerHTML = `
+      <div role="button"
+           tabindex="0"
+           aria-label="${esc(subject)}のタイマー"
+           style="cursor:pointer;display:inline-block;"
+           onclick="toggleStudyTimer()"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStudyTimer();}">
+        <svg viewBox="0 0 100 100"
+             style="width:220px;max-width:100%;height:auto"
+             role="img">
+          <circle cx="50" cy="50" r="${r}" fill="none"
+                  stroke="#e8edf5" stroke-width="10"/>
+          <circle class="progress-ring"
+                  cx="50" cy="50" r="${r}" fill="none"
+                  stroke="${getColor(subject)}"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  stroke-dasharray="${circumference}"
+                  stroke-dashoffset="${circumference}"
+                  transform="rotate(-90 50 50)"/>
+          <text x="50" y="46" text-anchor="middle"
+                font-size="10" fill="currentColor"
+                class="donut-subject">${esc(subject)}</text>
+          <text x="50" y="62" text-anchor="middle"
+                font-size="11" font-weight="750"
+                fill="currentColor" class="donut-time">${timerText}</text>
+          <text x="50" y="76" text-anchor="middle"
+                font-size="10" font-weight="750"
+                fill="${getColor(subject)}"
+                class="donut-percent">0%</text>
+        </svg>
+      </div>`;
+
+    svg = container.querySelector("svg");
+  }
+
+  const ring = svg.querySelector(".progress-ring");
+  const timeText = svg.querySelector(".donut-time");
+  const percentText = svg.querySelector(".donut-percent");
+  const subjectText = svg.querySelector(".donut-subject");
+
+  if (ring) {
+    ring.style.strokeDashoffset = offset;
+    ring.style.stroke = getColor(subject);
+  }
+
+  if (timeText) timeText.textContent = timerText;
+  if (percentText) percentText.textContent = `${Math.round(pct)}%`;
+  if (percentText) percentText.setAttribute("fill", getColor(subject));
+  if (subjectText) subjectText.textContent = subject;
 
   const status = document.getElementById("mainTimerStatus");
   if (status) {
@@ -612,197 +956,217 @@ function renderMainTimerDonut() {
   }
 }
 
-function render(){
+function render() {
   rolloverWeek();
+  removeExpiredTasks();
+
   const log = normalizeLog(currentLog());
   const total = totalSeconds(log);
-  const goalSeconds = SUBJECTS.reduce((sum,s)=>sum+Math.max(0,Number(data.goals[s])||0)*3600,0);
-  const done = data.tasks.filter(t=>t.done).length;
+  const goalSeconds = SUBJECTS.reduce(
+    (sum, s) => sum + Math.max(0, Number(data.goals[s]) || 0) * 3600,
+    0
+  );
+
+  const visibleTasks = getVisibleTasks();
+  const done = visibleTasks.filter(t => t.done).length;
 
   document.getElementById("weekLabel").textContent =
     `今週：${data.week}（日本時間・月曜開始）`;
+
   document.getElementById("totalTime").textContent = minutesText(total);
-  document.getElementById("taskProgress").textContent = `${done}/${data.tasks.length}`;
-  const overall = goalSeconds ? Math.min(100,total/goalSeconds*100) : 0;
+  document.getElementById("taskProgress").textContent =
+    `${done}/${visibleTasks.length}`;
+
+  const overall = goalSeconds ? Math.min(100, total / goalSeconds * 100) : 0;
+
   document.getElementById("overallBar").style.width = `${overall}%`;
   document.getElementById("goalSummary").textContent =
     `週間目標 ${minutesText(goalSeconds)} の ${Math.round(overall)}% を達成`;
 
   document.getElementById("totalDonut").innerHTML = totalDonutSvg(log);
-  document.getElementById("totalLegend").innerHTML = SUBJECTS.map(s=>{
-    const sec=log[s]||0;
-    const share=total ? Math.round(sec/total*100) : 0;
-    return `<div class="legend-item"><span class="dot" style="background:${getColor(s)}"></span><span>${esc(s)}：${minutesText(sec)}（${share}%）</span></div>`;
+
+  document.getElementById("totalLegend").innerHTML = SUBJECTS.map(s => {
+    const sec = log[s] || 0;
+    const share = total ? Math.round(sec / total * 100) : 0;
+
+    return `
+      <div class="legend-item">
+        <span class="dot" style="background:${getColor(s)}"></span>
+        <span>${esc(s)}：${minutesText(sec)}（${share}%）</span>
+      </div>`;
   }).join("");
 
-  
-  
-
-
-  document.getElementById("allSubjectsGrid").innerHTML = SUBJECTS.map(s => {
+  const subjectCards = SUBJECTS.map(s => {
     const sec = log[s] || 0;
     const goal = Math.max(0, Number(data.goals[s]) || 0) * 3600;
-    const pct = goal > 0 ? Math.min(100, sec / goal * 100) : (sec > 0 ? 100 : 0);
+    const pct = goal > 0
+      ? Math.min(100, sec / goal * 100)
+      : (sec > 0 ? 100 : 0);
 
-    return `<div class="subject-card"
-      role="button"
-      tabindex="0"
-      data-subject="${esc(s)}"
-      aria-label="${esc(s)}の進捗を選択"
-      onclick="selectSubjectForTimer(this.dataset.subject)"
-      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSubjectForTimer(this.dataset.subject)}">
-      ${donutSvg(pct, getColor(s), s, 116)}
-      <div class="name">${esc(s)}</div>
-      <div class="detail">${minutesText(sec)} / ${minutesText(goal)}</div>
-    </div>`;
+    return `
+      <div class="subject-card"
+           role="button"
+           tabindex="0"
+           data-subject="${esc(s)}"
+           onclick="selectSubjectForTimer(this.dataset.subject)"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSubjectForTimer(this.dataset.subject)}">
+        ${donutSvg(pct, getColor(s), s, 116)}
+        <div class="name">${esc(s)}</div>
+        <div class="detail">${minutesText(sec)} / ${minutesText(goal)}</div>
+      </div>`;
   }).join("");
 
-  const pending=data.tasks.filter(t=>!t.done);
-  document.getElementById("homeTasks").innerHTML = pending.length
-    ? pending.slice(0,5).map(t=>`<div class="task"><span class="dot" style="background:${getColor(t.subject)}"></span><span class="task-title">${esc(t.name)}<br><span class="muted">${esc(t.subject)}</span></span></div>`).join("")
-    : `<p class="muted">未完了タスクはないよ！</p>`;
+  document.getElementById("allSubjectsGrid").innerHTML = subjectCards;
+  document.getElementById("homeGoalGrid").innerHTML = subjectCards;
 
-  document.getElementById("taskList").innerHTML = data.tasks.length
-    ? data.tasks.map(t=>`<div class="task ${t.done?"done":""}">
-        <input type="checkbox" aria-label="完了" ${t.done?"checked":""} onchange="toggleTask(${Number(t.id)})">
-        <span class="dot" style="background:${getColor(t.subject)}"></span>
-        <span class="task-title">${esc(t.name)}<br><span class="muted">${esc(t.subject)}${t.date?"・期限 "+esc(t.date):""}</span></span>
-        <button class="danger" onclick="deleteTask(${Number(t.id)})">削除</button>
-      </div>`).join("")
+  const pending = visibleTasks.filter(t => !t.done);
+  const homeTasks = visibleTasks.filter(t => !t.done || t.done);
+
+  document.getElementById("homeTasks").innerHTML = homeTasks.length
+    ? homeTasks.slice(0, 8).map(t => taskHtml(t, false)).join("")
+    : `<p class="muted">タスクはまだないよ。新しいタスクを追加してみよう！</p>`;
+
+  document.getElementById("taskList").innerHTML = visibleTasks.length
+    ? visibleTasks.map(t => taskHtml(t, true)).join("")
     : `<p class="muted">タスクを追加してみよう。</p>`;
 
-  document.getElementById("goalInputs").innerHTML = SUBJECTS.map(s=>
-    `<div class="row">
-      <label style="flex:2" for="goal-${s}">${esc(s)}</label>
-      <div style="flex:1"><input type="number" min="0" max="168" step="0.5" id="goal-${s}" value="${Number(data.goals[s]||0)}"></div>
+  document.getElementById("goalInputs").innerHTML = SUBJECTS.map(s => `
+    <div class="row">
+      <label style="flex:2" for="goal-${esc(s)}">${esc(s)}</label>
+      <div style="flex:1">
+        <input type="number" min="0" max="168" step="0.5"
+               id="goal-${esc(s)}"
+               value="${Number(data.goals[s] || 0)}">
+      </div>
       <span class="muted">時間/週</span>
-    </div>`
-  ).join("");
+    </div>
+  `).join("");
 
-  const historyEntries=Object.keys(data.history).sort().reverse();
+  const historyEntries = Object.keys(data.history).sort().reverse();
+
   document.getElementById("historyList").innerHTML = historyEntries.length
-    ? historyEntries.map(w=>{
-        const l=normalizeLog(data.history[w]);
-        return `<div class="task"><span class="task-title"><b>${esc(w)} の週</b><br><span class="muted">${SUBJECTS.map(s=>`${esc(s)} ${minutesText(l[s])}`).join(" ・ ")}</span></span><b>${minutesText(totalSeconds(l))}</b></div>`;
+    ? historyEntries.map(w => {
+        const l = normalizeLog(data.history[w]);
+
+        return `
+          <div class="task">
+            <span class="task-title">
+              <b>${esc(w)} の週</b>
+              <br>
+              <span class="muted">
+                ${SUBJECTS.map(s => `${esc(s)} ${minutesText(l[s])}`).join(" ・ ")}
+              </span>
+            </span>
+            <b>${minutesText(totalSeconds(l))}</b>
+          </div>`;
       }).join("")
     : `<p class="muted">週が切り替わると、ここに過去の記録が表示されるよ。</p>`;
 
-  document.getElementById("colorInputs").innerHTML=SUBJECTS.map(s=>
-    `<div class="color-row">
+  document.getElementById("colorInputs").innerHTML = SUBJECTS.map(s => `
+    <div class="color-row">
       <span class="dot" style="background:${getColor(s)}"></span>
       <span class="subject-name">${esc(s)}</span>
-      <input type="color" aria-label="${esc(s)}の色" value="${getColor(s)}" onchange="changeColor('${s}',this.value)">
-      <input class="hex" aria-label="${esc(s)}のカラーコード" value="${getColor(s)}" maxlength="7" onchange="changeHexColor('${s}',this.value)">
-    </div>`
-  ).join("");
-  document.getElementById("settingsPreview").innerHTML=totalDonutSvg(log);
-  const timerSelect = document.getElementById("timerSubject");
-if (timerSelect && !timerSelect.value && SUBJECTS.length > 0) {
-  timerSelect.value = SUBJECTS[0];
-}
+      <input type="color" aria-label="${esc(s)}の色"
+             value="${getColor(s)}"
+             onchange="changeColor('${esc(s)}',this.value)">
+      <input class="hex" aria-label="${esc(s)}のカラーコード"
+             value="${getColor(s)}" maxlength="7"
+             onchange="changeHexColor('${esc(s)}',this.value)">
+    </div>
+  `).join("");
 
-renderMainTimerDonut();
-}
+  document.getElementById("settingsPreview").innerHTML = totalDonutSvg(log);
 
-function addTask(){
-  const input=document.getElementById("taskName");
-  const name=input.value.trim();
-  if(!name){alert("タスク名を入力してね。");return;}
-  data.tasks.push({
-    id:Date.now(),
-    name,
-    subject:document.getElementById("taskSubject").value,
-    date:document.getElementById("taskDate").value,
-    done:false
-  });
-  input.value="";
-  document.getElementById("taskDate").value="";
-  saveData();render();
-}
-function toggleTask(id){
-  const task=data.tasks.find(t=>Number(t.id)===Number(id));
-  if(task)task.done=!task.done;
-  saveData();render();
-}
-function deleteTask(id){
-  if(confirm("このタスクを削除する？")){
-    data.tasks=data.tasks.filter(t=>Number(t.id)!==Number(id));
-    saveData();render();
-  }
-}
-function saveGoals(){
-  SUBJECTS.forEach(s=>{
-    const el=document.getElementById("goal-"+s);
-    const value=Number(el.value);
-    data.goals[s]=Math.max(0,Math.min(168,Number.isFinite(value)?value:0));
-  });
-  saveData();render();
-  alert("週間目標を保存したよ！");
-}
-function changeColor(subject,color){
-  if(!validColor(color))return;
-  data.colors[subject]=color.toUpperCase();
-  saveData();render();
-}
-function changeHexColor(subject,color){
-  if(!validColor(color)){
-    alert("カラーコードは #5275EF のように入力してね。");
-    render();return;
-  }
-  changeColor(subject,color);
-}
-function resetColors(){
-  if(!confirm("すべての科目の色を初期設定に戻す？"))return;
-  data.colors={...DEFAULT_COLORS};
-  saveData();render();
-}
-
-function clockText(sec){
-  sec=Math.max(0,Math.floor(sec));
-  return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60]
-    .map(n=>String(n).padStart(2,"0")).join(":");
-}
-function elapsedSeconds(){
-  return elapsedBefore+(running?(Date.now()-startedAt)/1000:0);
-}
-function updateClock() {
-  const text = clockText(elapsedSeconds());
-
-  document.getElementById("clock").textContent = text;
-
-  const homeClock = document.getElementById("homeClock");
-  if (homeClock) {
-    homeClock.textContent = text;
-  }
   renderMainTimerDonut();
 }
 
+function saveGoals() {
+  SUBJECTS.forEach(s => {
+    const el = document.getElementById("goal-" + s);
+    const value = Number(el.value);
 
-function syncTimerSubject(subject) {
-  const timerSelect = document.getElementById("timerSubject");
-  const homeSelect = document.getElementById("homeTimerSubject");
+    data.goals[s] = Math.max(
+      0,
+      Math.min(168, Number.isFinite(value) ? value : 0)
+    );
+  });
 
+  saveData();
+  render();
+  alert("週間目標を保存したよ！");
+}
+
+function changeColor(subject, color) {
+  if (!validColor(color)) return;
+
+  data.colors[subject] = color.toUpperCase();
+  saveData();
+  render();
+}
+
+function changeHexColor(subject, color) {
+  if (!validColor(color)) {
+    alert("カラーコードは #5275EF のように入力してね。");
+    render();
+    return;
+  }
+
+  changeColor(subject, color);
+}
+
+function resetColors() {
+  if (!confirm("すべての科目の色を初期設定に戻す？")) return;
+
+  data.colors = { ...DEFAULT_COLORS };
+  saveData();
+  render();
+}
+
+/* タイマー */
+
+function clockText(sec) {
+  sec = Math.max(0, Math.floor(sec));
+
+  return [
+    Math.floor(sec / 3600),
+    Math.floor(sec % 3600 / 60),
+    sec % 60
+  ].map(n => String(n).padStart(2, "0")).join(":");
+}
+
+function elapsedSeconds() {
+  return elapsedBefore + (running ? (Date.now() - startedAt) / 1000 : 0);
+}
+
+function updateClock() {
+  document.getElementById("clock").textContent =
+    clockText(elapsedSeconds());
+
+  // ホーム画面の円グラフだけを更新する
+  // ほかの円グラフはタイマー中に再描画しない
+  const home = document.getElementById("home");
+
+  if (home && !home.classList.contains("hidden")) {
+    renderMainTimerDonut();
+  }
+}
+
+function selectSubjectForTimer(subject) {
   if (!SUBJECTS.includes(subject)) return;
 
-  if (timerSelect) {
-    timerSelect.value = subject;
+  const timerSelect = document.getElementById("timerSubject");
+
+  if (running && timerSelect.value !== subject) {
+    pauseTimer();
   }
 
-  if (homeSelect) {
-    homeSelect.value = subject;
-  }
-}
+  timerSelect.value = subject;
+  elapsedBefore = 0;
 
-
-function startSubjectTimer(subject) {
-  syncTimerSubject(subject);
-
-  if (!running) {
-    startTimer();
-  }
-
+  updateClock();
   showTab("home");
 }
+
 function startTimer() {
   if (running) return;
 
@@ -814,27 +1178,36 @@ function startTimer() {
   document.getElementById("startBtn").textContent = "計測中…";
   updateClock();
 }
-function pauseTimer(){
-  if(!running && elapsedBefore<=0)return;
-  if(running){
-    elapsedBefore+=(Date.now()-startedAt)/1000;
-    running=false;
+
+function pauseTimer() {
+  if (!running && elapsedBefore <= 0) return;
+
+  if (running) {
+    elapsedBefore += (Date.now() - startedAt) / 1000;
+    running = false;
     clearInterval(timerInterval);
-    timerInterval=null;
+    timerInterval = null;
   }
-  const seconds=Math.floor(elapsedBefore);
-  if(seconds>0){
+
+  const seconds = Math.floor(elapsedBefore);
+
+  if (seconds > 0) {
     rolloverWeek();
-    const subject=document.getElementById("timerSubject").value;
-    const log=currentLog();
-    log[subject]=(Number(log[subject])||0)+seconds;
+
+    const subject = document.getElementById("timerSubject").value;
+    const log = currentLog();
+
+    log[subject] = (Number(log[subject]) || 0) + seconds;
     saveData();
   }
-  elapsedBefore=0;
-  document.getElementById("startBtn").textContent="スタート";
-  updateClock();render();
+
+  elapsedBefore = 0;
+  document.getElementById("startBtn").textContent = "スタート";
+
+  updateClock();
+  render();
 }
-  
+
 function toggleStudyTimer() {
   if (running) {
     pauseTimer();
@@ -842,207 +1215,207 @@ function toggleStudyTimer() {
     startTimer();
   }
 }
-  
+
+function resetTimer() {
+  running = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  elapsedBefore = 0;
+
+  document.getElementById("startBtn").textContent = "スタート";
+
+  updateClock();
+  render();
+}
+
+function syncTimerSubject(subject) {
+  if (!SUBJECTS.includes(subject)) return;
+
+  const timerSelect = document.getElementById("timerSubject");
+  if (timerSelect) timerSelect.value = subject;
+}
+
 let mainTimerSwipeReady = false;
 let mainTimerTouchStartX = 0;
 
-function renderMainTimerDonut() {
-  const container = document.getElementById("mainTimerDonut");
-  if (!container) return;
+function setupMainTimerSwipe() {
+  if (mainTimerSwipeReady) return;
 
-  const select = document.getElementById("timerSubject");
-  if (!select || !select.value) return;
+  const carousel = document.getElementById("mainTimerCarousel");
+  if (!carousel) return;
 
-  const subject = select.value;
-  const log = currentLog();
-  const sec = Number(log[subject]) || 0;
-  const goal = Math.max(0, Number(data.goals[subject]) || 0) * 3600;
-  const pct = goal > 0
-    ? Math.min(100, sec / goal * 100)
-    : (sec > 0 ? 100 : 0);
+  carousel.addEventListener("touchstart", event => {
+    mainTimerTouchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
 
-  const timerText = clockText(elapsedSeconds());
+  carousel.addEventListener("touchend", event => {
+    const endX = event.changedTouches[0].screenX;
+    const diff = endX - mainTimerTouchStartX;
 
-  container.innerHTML = `
-    <div role="button"
-         tabindex="0"
-         aria-label="${esc(subject)}のタイマー"
-         style="cursor:pointer;display:inline-block;"
-         onclick="toggleStudyTimer()"
-         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStudyTimer();}">
-      ${donutSvg(pct, getColor(subject), subject, 220, timerText)}
-    </div>
-  `;
-
-  const status = document.getElementById("mainTimerStatus");
-  if (status) {
-    status.textContent = running
-      ? "計測中：円グラフをタップすると停止して記録"
-      : "停止中：円グラフをタップすると計測開始";
-  }
-
-  if (!mainTimerSwipeReady) {
-    const carousel = document.getElementById("mainTimerCarousel");
-    if (carousel) {
-      carousel.addEventListener("touchstart", event => {
-        mainTimerTouchStartX = event.changedTouches[0].screenX;
-      }, { passive: true });
-
-      carousel.addEventListener("touchend", event => {
-        const endX = event.changedTouches[0].screenX;
-        const diff = endX - mainTimerTouchStartX;
-
-        if (Math.abs(diff) > 50) {
-          changeMainSubject(diff < 0 ? 1 : -1);
-        }
-      }, { passive: true });
-
-      mainTimerSwipeReady = true;
+    if (Math.abs(diff) > 50) {
+      changeMainSubject(diff < 0 ? 1 : -1);
     }
-  }
+  }, { passive: true });
+
+  mainTimerSwipeReady = true;
 }
 
 function changeMainSubject(direction) {
-  if (!Array.isArray(SUBJECTS) || SUBJECTS.length === 0) return;
+  if (!SUBJECTS.length) return;
 
   const select = document.getElementById("timerSubject");
-  if (!select) return;
-
   const currentIndex = SUBJECTS.indexOf(select.value);
   const safeIndex = currentIndex < 0 ? 0 : currentIndex;
+
   const nextIndex =
     (safeIndex + direction + SUBJECTS.length) % SUBJECTS.length;
+
   const nextSubject = SUBJECTS[nextIndex];
 
   if (nextSubject === select.value) return;
 
-  if (running) {
-    pauseTimer();
-  }
+  if (running) pauseTimer();
 
   select.value = nextSubject;
-
-  const homeSelect = document.getElementById("homeTimerSubject");
-  if (homeSelect) homeSelect.value = nextSubject;
-
   elapsedBefore = 0;
+
   updateClock();
   renderMainTimerDonut();
 }
 
-function handleMainSubjectTap(subject) {
-  if (!SUBJECTS.includes(subject)) return;
+/* バックアップ */
 
-  const timerSelect = document.getElementById("timerSubject");
-
-  if (timerSelect.value !== subject) {
-    if (running) {
-      pauseTimer();
-    }
-
-    timerSelect.value = subject;
-    elapsedBefore = 0;
-    updateClock();
-    render();
-    return;
-  }
-
-  toggleStudyTimer();
-}
-function resetTimer(){
-  running=false;
-  clearInterval(timerInterval);
-  timerInterval=null;
-  elapsedBefore=0;
-  document.getElementById("startBtn").textContent="スタート";
-  updateClock();
-}
-
-function exportData(){
+function exportData() {
   saveData();
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="study-planner-backup.json";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "study-planner-backup.json";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function importData(event){
-  const file=event.target.files?.[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const incoming=JSON.parse(reader.result);
-      if(!incoming || !incoming.goals || !incoming.tasks || !incoming.logs){
+
+function importData(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const incoming = JSON.parse(reader.result);
+
+      if (!incoming || !incoming.goals || !incoming.tasks || !incoming.logs) {
         throw new Error("invalid backup");
       }
-      if(!confirm("現在のデータをバックアップの内容で置き換える？先に今のデータをバックアップしてね。"))return;
-      const base=freshData();
-      data={
-        ...base,...incoming,
-        goals:{...base.goals,...incoming.goals},
-        logs:incoming.logs||{},
-        history:incoming.history||{},
-        tasks:Array.isArray(incoming.tasks)?incoming.tasks:[],
-        colors:{...base.colors,...(incoming.colors||{})}
+
+      if (!confirm("現在のデータをバックアップの内容で置き換える？先に今のデータをバックアップしてね。")) {
+        return;
+      }
+
+      const base = freshData();
+
+      data = {
+        ...base,
+        ...incoming,
+        goals: { ...base.goals, ...incoming.goals },
+        logs: incoming.logs || {},
+        history: incoming.history || {},
+        tasks: Array.isArray(incoming.tasks) ? incoming.tasks : [],
+        colors: { ...base.colors, ...(incoming.colors || {}) }
       };
-      rolloverWeek();saveData();render();
+
+      // 古いバックアップの完了済みタスクにも日時を付ける
+      data.tasks.forEach(task => {
+        if (task.done && !task.completedAt) {
+          task.completedAt = Date.now();
+        }
+      });
+
+      rolloverWeek();
+      saveData();
+      render();
+
       alert("バックアップから復元したよ！");
-    }catch(e){
+    } catch (e) {
       alert("このファイルは読み込めなかったよ。正しいバックアップファイルか確認してね。");
-    }finally{
-      event.target.value="";
+    } finally {
+      event.target.value = "";
     }
   };
+
   reader.readAsText(file);
 }
 
-// 初期化
+/* 初期化 */
+
 populateSelect("timerSubject");
-populateSelect("homeTimerSubject");
 populateSelect("taskSubject");
 
-syncTimerSubject(SUBJECTS.includes(data.lastTimerSubject)
-  ? data.lastTimerSubject
-  : SUBJECTS[0]);
+syncTimerSubject(
+  SUBJECTS.includes(data.lastTimerSubject)
+    ? data.lastTimerSubject
+    : SUBJECTS[0]
+);
 
-document.getElementById("timerSubject").addEventListener("change", e => {
-  syncTimerSubject(e.target.value);
+document.getElementById("timerSubject").addEventListener("change", event => {
+  if (running) pauseTimer();
+
+  syncTimerSubject(event.target.value);
+  elapsedBefore = 0;
+
+  updateClock();
+  render();
 });
+
 renderSubjectManager();
 rolloverWeek();
 render();
+setupMainTimerSwipe();
 
-// アプリを開いたまま週が変わった場合にも定期的に確認する
-setInterval(()=>{
-  if(jstWeekKey()!==data.week){
+// 週が変わった場合や、完了から24時間経過した場合に確認する
+setInterval(() => {
+  if (jstWeekKey() !== data.week) {
     rolloverWeek();
     render();
   }
-},30000);
 
-// タイマー計測中に画面へ戻った場合も表示を更新
-document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden){
+  removeExpiredTasks();
+}, 30000);
+
+// アプリを開いたままでも画面復帰時に表示を更新
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
     rolloverWeek();
+    removeExpiredTasks();
     updateClock();
     render();
   }
 });
 </script>
-  
+
 <!-- SupabaseのJavaScriptライブラリ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const SUPABASE_URL = "https://wcmtrkimrxjfnoeevkqu.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_GkTZ7Mb6HNEKtsD_uCVPSA_W-wev20w";
+const SUPABASE_URL = "https://wcmtrkimrxjfnoeevkqu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GkTZ7Mb6HNEKtsD_uCVPSA_W-wev20w";
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 </script>
 
 <!-- アカウント機能 -->
@@ -1128,13 +1501,15 @@ document.addEventListener("visibilitychange",()=>{
     }
   }
 
-  signupForm.addEventListener("submit", async (event) => {
+  signupForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const displayName =
       document.getElementById("signup-name").value.trim();
+
     const email =
       document.getElementById("signup-email").value.trim();
+
     const password =
       document.getElementById("signup-password").value;
 
@@ -1169,11 +1544,12 @@ document.addEventListener("visibilitychange",()=>{
     }
   });
 
-  loginForm.addEventListener("submit", async (event) => {
+  loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const email =
       document.getElementById("login-email").value.trim();
+
     const password =
       document.getElementById("login-password").value;
 
@@ -1200,6 +1576,7 @@ document.addEventListener("visibilitychange",()=>{
 
     try {
       const { error } = await supabaseClient.auth.signOut();
+
       if (error) throw error;
 
       setLoggedIn(null);
@@ -1208,7 +1585,6 @@ document.addEventListener("visibilitychange",()=>{
     }
   });
 
-  // ページを開いたとき、ログイン状態を確認
   supabaseClient.auth.getUser().then(({ data, error }) => {
     if (error) {
       showMessage("ログイン状態を確認できませんでした。");
@@ -1218,7 +1594,6 @@ document.addEventListener("visibilitychange",()=>{
     setLoggedIn(data.user);
   });
 
-  // ログイン状態の変化を画面に反映
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     setLoggedIn(session?.user ?? null);
   });
